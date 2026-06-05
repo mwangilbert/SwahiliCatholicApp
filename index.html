@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masomo ya Kila Siku & Kalenda ya Liturujia</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Verdana integration across global elements */
+        body, p, div, h1, h2, h3, h4, h5, h6, button, span { 
+            font-family: Verdana, Geneva, sans-serif !important; 
+        }
+    </style>
+    <!-- External Module Script Import with Deferred Execution Loading -->
+    <script src="modules/rosary.js" defer></script>
+</head>
+<body class="bg-[#FDFBF7] text-[#2C2C2C] min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="bg-white border-b border-stone-200 py-6 text-center">
+        <h1 class="text-3xl md:text-4xl text-[#0f2d4a] tracking-wide font-bold">Masomo ya Kila Siku</h1>
+        <p class="text-[10px] text-stone-500 uppercase tracking-widest mt-1">Masomo ya Misa na Kalenda ya Liturujia</p>
+    </header>
+
+    <!-- NAVIGATION TABS BAR -->
+    <div class="bg-[#6B1D2F] text-white">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-12">
+             <nav id="main-nav" class="flex items-center gap-2 text-sm font-medium">
+                <button onclick="switchView('readings')" id="nav-readings" class="px-4 h-12 text-xs font-bold uppercase tracking-wider bg-amber-500 text-stone-950 shadow-inner">Masomo ya Leo</button>
+                <button onclick="switchView('calendar')" id="nav-calendar" class="px-4 h-12 text-xs font-bold uppercase tracking-wider text-stone-100 hover:bg-[#822439]">Kalenda ya Mwezi</button>
+                <button onclick="switchView('rosary')" id="nav-rosary" class="px-4 h-12 text-xs font-bold uppercase tracking-wider text-stone-100 hover:bg-[#822439]">Rozari Takatifu</button>
+            </nav>
+            <div class="text-xs text-amber-200 font-bold uppercase tracking-wider hidden sm:block">Mwaka A</div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- PAGE 1: READINGS VIEW -->
+        <div id="page-readings" class="block space-y-6">
+            <!-- Main Content Area -->
+            <section class="space-y-6">
+                
+                <!-- DATE NAVIGATOR -->
+                <div class="bg-white border border-stone-200 rounded-xl py-4 px-4 flex justify-between items-center text-sm shadow-sm">
+                    <button onclick="navigateDate(-1)" class="flex items-center gap-1 text-stone-500 hover:text-[#6B1D2F] transition font-medium">
+                        <i data-lucide="chevron-left-circle" class="w-5 h-5 text-blue-800"></i>
+                        <span id="prev-date-label" class="hidden md:inline text-xs uppercase tracking-wider">Mei 30</span>
+                    </button>
+
+                    <!-- CENTER BIG DATE -->
+                    <div onclick="switchView('calendar')" class="text-center cursor-pointer group px-4 py-1 rounded-lg hover:bg-stone-50 transition border border-transparent hover:border-stone-200" title="Bofya kuona Kalenda kamili">
+                        <h2 id="main-current-date" class="text-xl md:text-2xl font-bold text-stone-800 tracking-tight group-hover:text-blue-900">
+                            Mei 31, 2026
+                        </h2>
+                        <span class="text-[9px] text-blue-700 font-bold uppercase tracking-wider flex items-center justify-center gap-1 mt-0.5 opacity-80 group-hover:opacity-100">
+                            <i data-lucide="calendar" class="w-3 h-3"></i> Fungua Kalenda ya Mwezi
+                        </span>
+                    </div>
+
+                    <button onclick="navigateDate(1)" class="flex items-center gap-1 text-stone-500 hover:text-[#6B1D2F] transition font-medium">
+                        <span id="next-date-label" class="hidden md:inline text-xs uppercase tracking-wider">Juni 1</span>
+                        <i data-lucide="chevron-right-circle" class="w-5 h-5 text-blue-800"></i>
+                    </button>
+                </div>
+
+                <!-- MEMORIAL SUBHEADER AND ACTION BUTTONS -->
+                <div id="sub-header-area" class="text-center space-y-4 py-2">
+                    <p class="text-stone-700">
+                        <span class="text-xs uppercase tracking-widest text-stone-400 block mb-1">Masomo ya</span>
+                        <span id="memorial-text-link" class="text-2xl md:text-3xl text-[#0f2d4a] font-bold block leading-tight">
+                            SHEREHE YA UTATU MTAKATIFU
+                        </span>
+                        <span id="year-text-label" class="text-sm font-semibold text-stone-500 block mt-1 tracking-wider">
+                            MWAKA A
+                        </span>
+                    </p>
+
+                    <!-- ACTION BUTTONS ROW -->
+                    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold text-stone-700 uppercase tracking-wide">
+                        <button onclick="switchView('calendar')" class="border border-stone-300 px-4 py-2 bg-white hover:bg-stone-50 rounded flex items-center gap-1.5 shadow-sm text-blue-900 font-bold">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Angalia Kalenda
+                        </button>
+                        <button class="border border-stone-300 px-4 py-2 bg-white hover:bg-stone-50 rounded shadow-sm">
+                            Pata kwa Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- META INFO METRICS -->
+                <div id="meta-info-area" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Cards populated dynamically -->
+                </div>
+
+                <!-- MAIN TEXT CONTENT FRAME -->
+                <div id="content-area" class="space-y-8 bg-white p-6 md:p-8 rounded-xl border border-stone-200 shadow-sm text-left">
+                    <!-- Readings text injected here dynamically -->
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 2: FULL CALENDAR VIEW -->
+        <div id="page-calendar" class="hidden space-y-6">
+            
+            <!-- CALENDAR HEADER TOOLBAR -->
+            <div class="bg-stone-100 border border-stone-200 rounded-xl p-4 flex justify-between items-center shadow-sm">
+                <button class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-600 hover:text-stone-900">
+                    <i data-lucide="chevron-left" class="w-4 h-4 text-blue-900"></i> Previous
+                </button>
+                
+                <h2 class="text-xl font-bold text-stone-800 tracking-tight text-center">
+                    Mei / Juni 2026
+                </h2>
+                
+                <button class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-600 hover:text-stone-900">
+                    Next <i data-lucide="chevron-right" class="w-4 h-4 text-blue-900"></i>
+                </button>
+            </div>
+
+            <!-- GRID CALENDAR TABLE -->
+            <div class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
+                <!-- Days of Week Row -->
+                <div class="grid grid-cols-7 bg-stone-50 border-b border-stone-200 text-center py-3 text-xs font-bold uppercase tracking-wider text-stone-500">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+
+                <!-- Calendar Days Grid Cell Layout -->
+                <div id="calendar-grid-cells" class="grid grid-cols-7 bg-stone-200 gap-[1px]">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button onclick="switchView('readings')" class="inline-flex items-center gap-2 bg-[#6B1D2F] text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl hover:bg-[#822439] transition shadow">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Rudi Kwenye Masomo ya Leo
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: ROSARY VIEW PLACEHOLDER TARGET -->
+        <div id="page-rosary" class="hidden space-y-6">
+            <!-- The content of modules/rosary.html will be dynamically injected here via dynamic AJAX fetch requests -->
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-100 border-t border-stone-200 py-6 text-center text-xs text-stone-500 mt-12">
+        <p>&copy; 2026 Masomo ya Misa - Swahili Lectionary Platform.</p>
+    </footer>
+
+    <!-- LOGIC MATRIX INTERACTIVITY ENGINE -->
+    <script>
+        const calendarData = [
+            { day: 31, month: 'May', label: 'Sherehe ya Utatu Mtakatifu', current: true, color: 'white', activeKey: 31 }, 
+            { day: 1, month: 'June', label: 'Kumbukumbu ya Mt. Yustino, Shahidi', current: true, color: 'red', activeKey: 1 },
+            { day: 2, month: 'June', label: 'Jumanne ya Juma la 9 la Mwaka', current: true, color: 'green', activeKey: 2 },
+            { day: 3, month: 'June', label: 'Kumbukumbu ya Mt. Karoli Lwanga na Wenzake, Mashahidi', current: true, color: 'red', activeKey: 3 },
+            { day: 4, month: 'June', label: 'Alhamisi ya Juma la 9 la Mwaka', current: true, color: 'green', activeKey: 4 },
+            { day: 5, month: 'June', label: 'Kumbukumbu ya Mt. Bonifasi, Askofu na Shahidi', current: true, color: 'red', activeKey: 5 },
+            { day: 6, month: 'June', label: 'Jumamosi ya Juma la 9 la Mwaka', current: true, color: 'green', activeKey: 6 },
+            { day: 7, month: 'June', label: 'Sherehe ya Mwili na Damu Azizi ya Kristo', current: true, color: 'white', activeKey: 7 }
+        ];
+
+        const readingsDataset = {
+            31: {
+                dateStr: "Mei 31, 2026", prev: "Mei 30", next: "Juni 1",
+                memorial: "SHEREHE YA UTATU MTAKATIFU",
+                liturgicalYear: "MWAKA A",
+                rangi: "NYEUPE 🤍",
+                rozari: "MATENDO YA UTUKUFU",
+                html: `
+                    <!-- SOMO LA KWANZA -->
+                    <div class="space-y-3 text-left">
+                        <div class="flex justify-between items-baseline border-b border-stone-200 pb-1">
+                            <h3 class="font-bold text-base text-stone-800">Somo la Kwanza</h3>
+                            <span class="text-xs font-bold text-stone-600">Kutoka 34: 4b - 6, 8 - 9</span>
+                        </div>
+                        <div class="text-stone-500 italic text-xs font-medium mb-2">Ndimi Bwana, Bwana Mungu mwenye huruma na upole.</div>
+                        <p class="text-sm leading-relaxed text-stone-800">
+                            Siku zile: Asubuhi mapema, [Musa] aliupanda Mlima Sinai, kama Bwana alivyomwamuru, akawa amezichukua mikononi zile mbao mbili za mawe. Bwana akashuka ndani ya wingu, akawa huku pamoja na Musa. Naye akatamka jina lake, "Bwana." Hapo Bwana akapita mbele ya Musa, akasema kwa sauti kuu: Ndimi Bwana, Bwana Mungu mwenye huruma na upole, mvumilivu, mwingi wa wema na uaminifu."
+                        </p>
+                        <p class="text-sm leading-relaxed text-stone-800">
+                            Musa akafanya haraka akainama chini akaabudu. Akasema, "Ee Bwana, kama kweli nimepata neema machoni pako, nakuomba, ee Bwana wangu, ufuatane nasi. Kweli, hawa ni watu wenye shingo ngumu, lakini tusamehe makosa yetu na dhambi zetu, utufanye tuwe urithi wako."
+                        </p>
+                        <p class="text-xs font-bold text-stone-600 pt-1">Neno la Bwana.... <span class="font-normal italic">S: Tumshukuru Mungu.</span></p>
+                    </div>
+
+                    <!-- ZABURI YA KUITIKIZANA -->
+                    <div class="space-y-3 pt-6 text-left">
+                        <div class="flex justify-between items-baseline border-b border-stone-200 pb-1">
+                            <h3 class="font-bold text-base text-stone-800">Zaburi ya Kuitikizana</h3>
+                            <span class="text-xs font-bold text-stone-600">Danieli 3: 29 - 30, 31, 33, 32, 34</span>
+                        </div>
+                        <div class="text-red-700 font-bold text-sm mb-4 pl-4 border-l-2 border-red-600">
+                            K. Usifiwe, utukuzwe milele.
+                        </div>
+                        <div class="space-y-3 text-sm text-stone-800 pl-4">
+                            <p>Uhimidiwe, ee Bwana, Mungu wa baba zetu,<br>usifiwe, utukuzwe milele;<br>litukuzwe jina lako tukufu na takatifu,<br>lisifiwe, litukuzwe milele. <span class="text-red-600 font-bold text-xs pl-1">K.</span></p>
+                            <p>Utukuzwe katika hekalu lako tukufu na takatifu,<br>wastahili sifa na utukufu juu ya yote milele. <span class="text-red-600 font-bold text-xs pl-1">K.</span></p>
+                            <p>Utukuzwe katika kiti cha ufalme wako,<br>wastahili sifa na kuinuliwa juu ya yote milele. <span class="text-red-600 font-bold text-xs pl-1">K.</span></p>
+                            <p>Utukuzwe, ewe unayepima vilindi, ukaaye juu ya makerubi,<br>wastahili sifa na kuinuliwa juu ya yote milele. <span class="text-red-600 font-bold text-xs pl-1">K.</span></p>
+                            <p>Utukuzwe katika anga la mbingu,<br>wastahili sifa na kuinuliwa juu ya yote milele. <span class="text-red-600 font-bold text-xs pl-1">K.</span></p>
+                        </div>
+                    </div>
+
+                    <!-- SOMO LA PILI -->
+                    <div class="space-y-3 pt-6 text-left">
+                        <div class="flex justify-between items-baseline border-b border-stone-200 pb-1">
+                            <h3 class="font-bold text-base text-stone-800">Somo la Pili</h3>
+                            <span class="text-xs font-bold text-stone-600">2 Wakorintho 13: 11 - 13</span>
+                        </div>
+                        <div class="text-stone-500 italic text-xs font-medium mb-2">Neema ya Bwana Yesu Kristo, na upendo wa Mungu Baba, na ushirika wa Roho Mtakatifu.</div>
+                        <p class="text-sm leading-relaxed text-stone-800">
+                            Ndugu, furahini, kubalini kuratibishwa na kupokea mashauri, iweni na nia moja, shikeni amani, na Mungu wa upendo na amani atakuwa nanyi. Msalimiane kwa busu takatifu. Watakatifu wote wanawasalimu. Neema ya Bwana Yesu Kristo, na upendo wa Mungu Baba, na ushirika wa Roho Mtakatifu viwe nanyi nyote.
+                        </p>
+                        <p class="text-xs font-bold text-stone-600 pt-1">Neno la Bwana.... <span class="font-normal italic">S: Tumshukuru Mungu.</span></p>
+                    </div>
+
+                    <!-- SHANGILIO LA INJILI -->
+                    <div class="space-y-3 pt-6 text-left">
+                        <div class="flex justify-between items-baseline border-b border-stone-200 pb-1">
+                            <h3 class="font-bold text-base text-stone-800">Shangilio la Injili</h3>
+                            <span class="text-xs font-bold text-stone-600">Ufunuo 1: 8</span>
+                        </div>
+                        <p class="text-sm text-stone-800 italic">
+                            <strong class="text-red-600 not-italic text-xs">K.</strong> Aleluya. <strong class="text-red-600 not-italic text-xs">W.</strong> Aleluya.<br>
+                            Atukuzwe Baba na Mwana na Roho Mtakatifu. Mungu aliyeko, aliyekuwako na anayekuja.<br>
+                            <strong class="text-red-600 not-italic text-xs">W.</strong> Aleluya.
+                        </p>
+                    </div>
+
+                    <!-- INJILI -->
+                    <div class="space-y-3 pt-6 text-left">
+                        <div class="flex justify-between items-baseline border-b border-stone-200 pb-1">
+                            <h3 class="font-bold text-base text-stone-800">Injili</h3>
+                            <span class="text-xs font-bold text-stone-600">Yohane 3: 16 - 18</span>
+                        </div>
+                        <div class="text-stone-500 italic text-xs font-medium mb-2">Mungu alimtuma Mwana wake ulimwenguni, ili ulimwengu uokolewe naye.</div>
+                        <p class="text-sm leading-relaxed text-stone-800">
+                            Wakati ule: [Yesu alimwambia Nikodemo:] "Kwa maana jinsi ini Mungu aliupenda ulimwengu, hata akamtoa Mwanawe wa pekee, ili kila mtu amsadikiye asipotee, bali awe na uzima wa milele. Mungu hakumtuma Mwana wake ulimwenguni, ili auhukumu ulimwengu, bali ulimwengu uokolewe naye. Amsadikiye yeye hahukumiwi, lakini asiyemsadiki amekwisha hukumiwa, kwa sababu hakusadiki kwa jina la Mwana wa pekee wa Mungu.
+                        </p>
+                        <p class="text-xs font-bold text-stone-600 pt-1">Injili ya Bwana..... <span class="font-normal italic">S: Sifa Kwako Ee Kristo.</span></p>
+                    </div>`
+            },
+            1: {
+                dateStr: "Juni 1, 2026", prev: "Mei 31", next: "Juni 2",
+                memorial: "Kumbukumbu ya Mt. Yustino, Shahidi",
+                liturgicalYear: "JUMA LA 9 LA MWAKA",
+                rangi: "NYEKUNDU 🔴",
+                rozari: "MATENDO YA FURAHA",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya tarehe 1 Juni (Kumbukumbu ya Mt. Yustino, Shahidi) yanaendelea hapa...</p>`
+            },
+            2: {
+                dateStr: "Juni 2, 2026", prev: "Juni 1", next: "Juni 3",
+                memorial: "Jumanne ya Juma la 9 la Mwaka",
+                liturgicalYear: "MWAKA A",
+                rangi: "KIJANI 💚",
+                rozari: "MATENDO YA HUZUNI",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya Jumanne ya Juma la 9 la Mwaka yanaendelea hapa...</p>`
+            },
+            3: {
+                dateStr: "Juni 3, 2026", prev: "Juni 2", next: "Juni 4",
+                memorial: "Kumbukumbu ya Mt. Karoli Lwanga na Wenzake, Mashahidi",
+                liturgicalYear: "JUMA LA 9 LA MWAKA",
+                rangi: "NYEKUNDU 🔴",
+                rozari: "MATENDO YA UTUKUFU",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya Kumbukumbu ya Mt. Karoli Lwanga na Wenzake yanaendelea hapa...</p>`
+            },
+            4: {
+                dateStr: "Juni 4, 2026", prev: "Juni 3", next: "Juni 5",
+                memorial: "Alhamisi ya Juma la 9 la Mwaka",
+                liturgicalYear: "MWAKA A",
+                rangi: "KIJANI 💚",
+                rozari: "MATENDO YA MWANGA",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya Alhamisi ya Juma la 9 la Mwaka yanaendelea hapa...</p>`
+            },
+            5: {
+                dateStr: "Juni 5, 2026", prev: "Juni 4", next: "Juni 6",
+                memorial: "Kumbukumbu ya Mt. Bonifasi, Askofu na Shahidi",
+                liturgicalYear: "JUMA LA 9 LA MWAKA",
+                rangi: "NYEKUNDU 🔴",
+                rozari: "MATENDO YA HUZUNI",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya Kumbukumbu ya Mt. Bonifasi yanaendelea hapa...</p>`
+            },
+            6: {
+                dateStr: "Juni 6, 2026", prev: "Juni 5", next: "Juni 7",
+                memorial: "Jumamosi ya Juma la 9 la Mwaka",
+                liturgicalYear: "MWAKA A",
+                rangi: "KIJANI 💚",
+                rozari: "MATENDO YA FURAHA",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya Jumamosi ya Juma la 9 la Mwaka yanaendelea hapa...</p>`
+            },
+            7: {
+                dateStr: "Juni 7, 2026", prev: "Juni 6", next: "Juni 8",
+                memorial: "Sherehe ya Mwili na Damu Azizi ya Kristo",
+                liturgicalYear: "MWAKA A",
+                rangi: "NYEUPE 🤍",
+                rozari: "MATENDO YA UTUKUFU",
+                html: `<p class="text-sm text-stone-700 text-left">Masomo ya Sherehe ya Mwili na Damu Azizi ya Kristo (Corpus Christi) yanaendelea hapa...</p>`
+            }
+        };
+
+        let currentActiveDayKey = 31;
+        let isRosaryModuleLoaded = false; // Flag to track dynamic execution caching status
+
+        // UPGRADED CENTRAL ASYNCHRONOUS ENGINE ROUTER 
+        async function switchView(viewName) {
+            const readingsPage = document.getElementById('page-readings');
+            const calendarPage = document.getElementById('page-calendar');
+            const rosaryPage = document.getElementById('page-rosary');
+            
+            const navReadings = document.getElementById('nav-readings');
+            const navCalendar = document.getElementById('nav-calendar');
+            const navRosary = document.getElementById('nav-rosary');
+
+            // Hide all pages first
+            readingsPage.classList.add('hidden');
+            calendarPage.classList.add('hidden');
+            rosaryPage.classList.add('hidden');
+
+            // Reset navigation status styles
+            const inactiveStyle = "px-4 h-12 text-xs font-bold uppercase tracking-wider text-stone-100 hover:bg-[#822439]";
+            navReadings.className = inactiveStyle;
+            navCalendar.className = inactiveStyle;
+            navRosary.className = inactiveStyle;
+
+            const activeStyle = "px-4 h-12 text-xs font-bold uppercase tracking-wider bg-amber-500 text-stone-950 shadow-inner";
+
+            if (viewName === 'calendar') {
+                calendarPage.classList.remove('hidden');
+                navCalendar.className = activeStyle;
+            } 
+            else if (viewName === 'rosary') {
+                rosaryPage.classList.remove('hidden');
+                navRosary.className = activeStyle;
+
+                // Load the HTML component module over the network if it isn't ready yet
+                if (!isRosaryModuleLoaded) {
+                    try {
+                        const response = await fetch('modules/rosary.html');
+                        if (!response.ok) throw new Error('Could not resolve the rosary asset blueprint template.');
+                        
+                        const htmlString = await response.text();
+                        rosaryPage.innerHTML = htmlString;
+                        isRosaryModuleLoaded = true;
+
+                        // Re-trigger Lucide layout compilation engine inside dynamic DOM injection layout
+                        if (typeof lucide !== 'undefined') {
+                            lucide.createIcons();
+                        }
+
+                        // Call category initializer from imported modules/rosary.js file safely
+                        if (typeof window.switchRosaryCategory === 'function') {
+                            window.switchRosaryCategory('furaha');
+                        }
+                    } catch (error) {
+                        console.error('Fatal execution error matching target module asset parameters:', error);
+                        rosaryPage.innerHTML = `<div class="bg-white border border-stone-200 rounded-xl p-6 text-center text-xs text-red-700 font-bold">Hitilafu imetokea wakati wa kupakia ukurasa. Tafadhali jaribu tena.</div>`;
+                    }
+                } else {
+                    // Cache hits execute standard category assignments instantly
+                    if (typeof window.switchRosaryCategory === 'function') {
+                        window.switchRosaryCategory('furaha');
+                    }
+                }
+            } 
+            else {
+                readingsPage.classList.remove('hidden');
+                navReadings.className = activeStyle;
+            }
+        }
+
+        function navigateDate(offset) {
+            const keys = calendarData.map(item => item.activeKey);
+            let currentIndex = keys.indexOf(currentActiveDayKey);
+            let nextIndex = currentIndex + offset;
+            if (nextIndex >= 0 && nextIndex < keys.length) {
+                selectDayFromCalendar(keys[nextIndex]);
+            }
+        }
+
+        function selectDayFromCalendar(dayKey) {
+            if (!readingsDataset[dayKey]) return;
+            currentActiveDayKey = dayKey;
+            
+            const data = readingsDataset[dayKey];
+            
+            document.getElementById('main-current-date').innerText = data.dateStr;
+            document.getElementById('prev-date-label').innerText = data.prev;
+            document.getElementById('next-date-label').innerText = data.next;
+            document.getElementById('memorial-text-link').innerText = data.memorial;
+            document.getElementById('year-text-label').innerText = data.liturgicalYear;
+            document.getElementById('content-area').innerHTML = data.html;
+
+            const metaArea = document.getElementById('meta-info-area');
+            metaArea.innerHTML = `
+                <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center gap-3">
+                    <div class="p-2.5 bg-stone-100 rounded-lg text-stone-700 font-bold text-base">🎨</div>
+                    <div>
+                        <div class="text-[9px] uppercase font-bold text-stone-400 tracking-wider">Rangi ya Kiliturjia</div>
+                        <div class="text-xs font-bold text-stone-800">${data.rangi}</div>
+                    </div>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center gap-3">
+                    <div class="p-2.5 bg-stone-100 rounded-lg text-stone-700 font-bold text-base">📿</div>
+                    <div>
+                        <div class="text-[9px] uppercase font-bold text-stone-400 tracking-wider">Rozari Takatifu</div>
+                        <div class="text-xs font-bold text-stone-800">${data.rozari}</div>
+                    </div>
+                </div>
+            `;
+
+            renderCalendarGrid();
+            switchView('readings');
+        }
+
+        function renderCalendarGrid() {
+            const container = document.getElementById('calendar-grid-cells');
+            container.innerHTML = '';
+
+            calendarData.forEach(cell => {
+                const cellDiv = document.createElement('div');
+                let baseClasses = "bg-white min-h-[110px] p-2 flex flex-col justify-between transition relative text-left ";
+                
+                if (cell.activeKey === currentActiveDayKey) {
+                    baseClasses += "bg-blue-50 border-2 border-blue-600 z-10 font-medium";
+                } else {
+                    baseClasses += "hover:bg-amber-50/60 cursor-pointer text-stone-800";
+                }
+
+                cellDiv.className = baseClasses;
+                
+                let dotColorClass = "bg-transparent";
+                if (cell.color === 'red') dotColorClass = "bg-red-600";
+                if (cell.color === 'green') dotColorClass = "bg-emerald-600";
+                if (cell.color === 'white') dotColorClass = "bg-white border border-stone-400 shadow-sm";
+
+                cellDiv.innerHTML = `
+                    <div class="flex justify-between items-center w-full">
+                        <span class="w-2.5 h-2.5 rounded-full ${dotColorClass} block"></span>
+                        <span class="text-xs font-bold text-stone-500">${cell.day} <span class="text-[9px] text-stone-400 font-normal">${cell.month}</span></span>
+                    </div>
+                    <div class="text-[10px] leading-tight text-blue-900 mt-2 line-clamp-3 font-semibold">
+                        ${cell.label}
+                    </div>
+                `;
+
+                if (cell.activeKey) {
+                    cellDiv.onclick = () => selectDayFromCalendar(cell.activeKey);
+                }
+
+                container.appendChild(cellDiv);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCalendarGrid();
+            selectDayFromCalendar(31);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
